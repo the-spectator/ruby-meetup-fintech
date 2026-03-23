@@ -18,8 +18,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_23_184742) do
     t.decimal "admin_fee"
     t.decimal "amount"
     t.datetime "created_at", null: false
-    t.json "metadata"
-    t.json "payload"
+    t.jsonb "metadata"
+    t.jsonb "payload"
     t.bigint "promo_code_id"
     t.string "reference_number"
     t.text "remarks"

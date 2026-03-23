@@ -7,10 +7,10 @@ class CreateLedgerEntries < ActiveRecord::Migration[8.1]
       t.string :status
       t.text :remarks
       t.decimal :admin_fee
-      t.json :payload
+      t.jsonb :payload
       t.string :reference_number
       t.timestamp :success_at
-      t.json :metadata
+      t.jsonb :metadata
       t.bigint :promo_code_id
 
       t.timestamps
