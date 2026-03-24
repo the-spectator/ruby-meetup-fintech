@@ -6,7 +6,7 @@ class LedgerExportJob < ApplicationJob
 
   BATCH_SIZE = 1_000
 
-  def perform
+  def perform(rows = nil)
     doc = ExportedDocument.create!(
       name: "ledger_export_#{Time.current.strftime('%Y%m%d_%H%M%S')}.csv",
       status: "processing",
@@ -52,6 +52,10 @@ class LedgerExportJob < ApplicationJob
           SIDEKIQ_RSS_GAUGE.set(rss_bytes)
           EXPORT_ROWS_COUNTER.increment(by: BATCH_SIZE)
           Rails.logger.info "[LedgerExportJob] rows=#{rows_processed} rss=#{(rss_bytes / 1_048_576.0).round(1)}MB"
+        end
+
+        if rows && rows_processed >= rows
+          break
         end
       end
     end

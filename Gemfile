@@ -29,7 +29,8 @@ gem "solid_cable"
 
 gem "sidekiq", "~> 8.0"
 gem "redis", "~> 5.0"
-gem "get_process_mem"
+gem "get_process_mem", require: false
+gem "memory_profiler", require: false
 gem "prometheus-client", "~> 4.2"
 gem "csv"
 gem "webrick"

@@ -13,6 +13,16 @@ EXPORT_ROWS_COUNTER = PROM_REGISTRY.counter(
   docstring: "Total number of ledger entry rows processed by the export job"
 )
 
+IMPORT_RSS_GAUGE = PROM_REGISTRY.gauge(
+  :sidekiq_import_rss_bytes,
+  docstring: "RSS memory of the Sidekiq worker process during import"
+)
+
+IMPORT_ROWS_COUNTER = PROM_REGISTRY.counter(
+  :ledger_import_rows_total,
+  docstring: "Total number of ledger entry rows touched by the import job"
+)
+
 redis_url = ENV.fetch("REDIS_URL", "redis://localhost:6379/0")
 
 Sidekiq.configure_server do |config|
